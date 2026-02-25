@@ -1,0 +1,17 @@
+services:
+  klienix-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: klienix-app
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+    ports:
+      - "9070:80"
+    networks:
+      - shared-net
+
+networks:
+  shared-net:
+    external: true
